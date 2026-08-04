@@ -1,0 +1,11 @@
+{
+  "name": "toxicity-triage-ai",
+  "image": "mcr.microsoft.com/devcontainers/python:3.10",
+  "features": {
+  "ghcr.io/devcontainers/features/docker-in-docker:2": {
+    "moby": false
+  }
+},
+  "postCreateCommand": "pip install -r services/agent-service/requirements.txt",
+  "forwardPorts": [8000, 8001, 8501, 8000]
+}
