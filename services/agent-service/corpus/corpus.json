@@ -2,7 +2,7 @@
   {
     "id": 1,
     "name": "Nitroaromatic",
-    "smarts": "[NX3](=O)=O",
+    "smarts": "[$([NX3](=O)=O),$([NX3+](=O)[O-])]",
     "risk": "Mutagenicity, carcinogenicity",
     "description": "Aromatic nitro groups may undergo metabolic reduction to reactive intermediates.",
     "text": "Nitroaromatic structural alert. SMARTS: [NX3](=O)=O. Associated risks: Mutagenicity, carcinogenicity. Aromatic nitro groups may undergo metabolic reduction to reactive intermediates.",
