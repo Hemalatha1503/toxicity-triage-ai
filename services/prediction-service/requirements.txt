@@ -1,0 +1,10 @@
+rdkit-pypi
+pandas
+scikit-learn
+xgboost
+fastapi
+uvicorn
+deepchem
+torch
+torch-geometric
+mlflow
