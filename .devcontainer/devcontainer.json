@@ -6,6 +6,6 @@
     "moby": false
   }
 },
-  "postCreateCommand": "pip install -r services/agent-service/requirements.txt",
-  "forwardPorts": [8000, 8001, 8501, 8000]
+  "postCreateCommand": "pip install -r services/agent-service/requirements.txt -r services/prediction-service/requirements.txt",
+  "forwardPorts": [8000, 8001, 8501]
 }
