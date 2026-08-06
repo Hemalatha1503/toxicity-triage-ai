@@ -14,11 +14,20 @@ Owned by: Person A
     {
       "smiles": "CCO",
       "predictions": {
-        "hepatotoxicity": 0.12,
-        "mutagenicity": 0.34,
-        "cardiotoxicity": 0.08
+        "NR-AR": 0.0028,
+        "NR-AR-LBD": 0.0077,
+        "NR-AhR": 0.0078,
+        "NR-Aromatase": 0.0488,
+        "NR-ER": 0.1586,
+        "NR-ER-LBD": 0.0103,
+        "NR-PPAR-gamma": 0.0049,
+        "SR-ARE": 0.1014,
+        "SR-ATAD5": 0.0035,
+        "SR-HSE": 0.0169,
+        "SR-MMP": 0.0329,
+        "SR-p53": 0.003
       },
-      "confidence": 0.81
+      "confidence": 0.0332
     }
   ]
 }
