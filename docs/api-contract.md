@@ -3,6 +3,12 @@
 ## POST /predict
 Owned by: Person A
 
+### Notes
+`confidence` (0–1) reflects how certain the model is, averaged across all 12 endpoints.
+- 1.0 = model is very sure (probabilities near 0 or 1 for most endpoints)
+- 0.0 = model is genuinely unsure (probabilities near 0.5, a coin flip)
+This is NOT the same as toxicity risk — a compound can have low toxicity risk AND high confidence at the same time.
+
 ### Request
 {
   "smiles": ["CCO", "c1ccccc1"]

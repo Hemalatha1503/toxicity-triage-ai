@@ -58,11 +58,16 @@ def predict(request: PredictRequest):
             continue
 
         preds = {}
+        certainties = []
         for task, model in models.items():
             prob = model.predict_proba(X)[0][1]
             preds[task] = round(float(prob), 4)
+            # certainty: how far the probability is from 0.5 (uncertain midpoint)
+            # scaled so 0 = totally uncertain, 1 = totally certain
+            certainty = abs(prob - 0.5) * 2
+            certainties.append(certainty)
 
-        confidence = round(float(np.mean(list(preds.values()))), 4)
+        confidence = round(float(np.mean(certainties)), 4)
         results.append(PredictResult(smiles=smi, predictions=preds, confidence=confidence))
 
     return PredictResponse(results=results)
