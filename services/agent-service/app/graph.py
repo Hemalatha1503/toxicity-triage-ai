@@ -1,5 +1,8 @@
 from langgraph.graph import StateGraph, END
 from typing import TypedDict, List
+import requests
+import boto3
+import json
 
 class ToxState(TypedDict):
     smiles: str
@@ -10,13 +13,16 @@ class ToxState(TypedDict):
     report: str
 
 def predict_node(state: ToxState) -> ToxState:
-    # MOCKED — matches real /predict response shape from docs/api-contract.md
-    state["prediction"] = {
-        "hepatotoxicity": 0.72,
-        "mutagenicity": 0.18,
-        "cardiotoxicity": 0.09
-    }
-    state["confidence"] = 0.41
+    # REAL — calls Person A's prediction service (services/prediction-service)
+    resp = requests.post(
+        "http://localhost:8000/predict",
+        json={"smiles": [state["smiles"]]},
+        timeout=10
+    )
+    resp.raise_for_status()
+    result = resp.json()["results"][0]
+    state["prediction"] = result["predictions"]
+    state["confidence"] = result["confidence"]
     return state
 
 def structural_node(state: ToxState) -> ToxState:
@@ -24,8 +30,10 @@ def structural_node(state: ToxState) -> ToxState:
     state["structural_flags"] = check_alerts(state["smiles"])
     return state
 
+CONFIDENCE_THRESHOLD = 0.6  # TODO: recalibrate — Person A's confidence = mean(predictions), not a certainty score
+
 def needs_retrieval(state: ToxState) -> str:
-    if state["confidence"] < 0.6 or len(state["structural_flags"]) > 0:
+    if state["confidence"] < CONFIDENCE_THRESHOLD or len(state["structural_flags"]) > 0:
         return "retrieve"
     return "synthesize"
 
@@ -35,11 +43,28 @@ def retrieve_node(state: ToxState) -> ToxState:
     state["retrieved_docs"] = results["documents"][0]
     return state
 
-def synthesize_node(state: ToxState) -> ToxState:
-    pred_summary = ", ".join(f"{k}: {v:.2f}" for k, v in state["prediction"].items())
-    state["report"] = f"Predictions — {pred_summary}. Structural flags: {state['structural_flags']}"
-    return state
+bedrock = boto3.client('bedrock-runtime', region_name='us-east-1')
 
+def synthesize_node(state: ToxState) -> ToxState:
+    prompt = f"""Given this toxicity prediction: {state['prediction']}
+Structural flags: {state['structural_flags']}
+Supporting literature: {state.get('retrieved_docs', [])}
+Write a short explanation. Only cite the supporting literature provided — do not invent sources."""
+
+    response = bedrock.invoke_model(
+        modelId="amazon.nova-lite-v1:0",
+        body=json.dumps({
+            "schemaVersion": "messages-v1",
+            "messages": [
+                {"role": "user", "content": [{"text": prompt}]}
+            ],
+            "inferenceConfig": {"maxTokens": 500, "temperature": 0.5}
+        })
+    )
+    result = json.loads(response['body'].read())
+    state["report"] = result["output"]["message"]["content"][0]["text"]
+    return state
+    
 graph = StateGraph(ToxState)
 graph.add_node("predict", predict_node)
 graph.add_node("structural", structural_node)
