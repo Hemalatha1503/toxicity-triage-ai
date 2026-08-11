@@ -1,0 +1,203 @@
+[
+  {
+    "id": 1,
+    "name": "Nitroaromatic",
+    "smarts": "[$([NX3](=O)=O),$([NX3+](=O)[O-])]",
+    "risk": "Mutagenicity, carcinogenicity",
+    "description": "Aromatic nitro groups may undergo metabolic reduction to reactive intermediates.",
+    "text": "Nitroaromatic structural alert. SMARTS: [NX3](=O)=O. Associated risks: Mutagenicity, carcinogenicity. Aromatic nitro groups may undergo metabolic reduction to reactive intermediates.",
+    "source": "Manual Toxicophore Reference"
+},
+  {
+    "id": 2,
+    "name": "Aromatic Amine",
+    "smarts": "[NH2]c1ccccc1",
+    "risk": "Mutagenicity",
+    "description": "Can be metabolically activated to reactive nitrenium ions.",
+    "text": "Aromatic Amine structural alert. SMARTS: [NH2]c1ccccc1. Associated risk: Mutagenicity. Can be metabolically activated to reactive nitrenium ions."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 3,
+    "name": "Aziridine",
+    "smarts": "C1CN1",
+    "risk": "DNA alkylation",
+    "description": "Highly strained ring capable of covalent binding.",
+    "text": "Aziridine structural alert. SMARTS: C1CN1. Associated risk: DNA alkylation. Highly strained ring capable of covalent binding."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 4,
+    "name": "Epoxide",
+    "smarts": "C1OC1",
+    "risk": "DNA/protein binding",
+    "description": "Reactive electrophilic three-membered ring.",
+    "text": "Epoxide structural alert. SMARTS: C1OC1. Associated risk: DNA/protein binding. Reactive electrophilic three-membered ring."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 5,
+    "name": "Hydrazine",
+    "smarts": "NN",
+    "risk": "Hepatotoxicity",
+    "description": "Forms reactive metabolites.",
+    "text": "Hydrazine structural alert. SMARTS: NN. Associated risk: Hepatotoxicity. Forms reactive metabolites."
+ ,"source": "Manual Toxicophore Reference" },
+  {
+    "id": 6,
+    "name": "Hydroxylamine",
+    "smarts": "[NX3][OH]",
+    "risk": "Mutagenicity",
+    "description": "Can oxidize to nitroso intermediates.",
+    "text": "Hydroxylamine structural alert. SMARTS: [NX3][OH]. Associated risk: Mutagenicity. Can oxidize to nitroso intermediates."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 7,
+    "name": "Nitroso",
+    "smarts": "N=O",
+    "risk": "Carcinogenicity",
+    "description": "Highly reactive electrophilic functionality.",
+    "text": "Nitroso structural alert. SMARTS: N=O. Associated risk: Carcinogenicity. Highly reactive electrophilic functionality."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 8,
+    "name": "Acyl Halide",
+    "smarts": "C(=O)[Cl,Br,F,I]",
+    "risk": "Protein reactivity",
+    "description": "Strong acylating agent.",
+    "text": "Acyl Halide structural alert. SMARTS: C(=O)[Cl,Br,F,I]. Associated risk: Protein reactivity. Strong acylating agent."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 9,
+    "name": "Isocyanate",
+    "smarts": "N=C=O",
+    "risk": "Protein adduct formation",
+    "description": "Highly electrophilic functional group.",
+    "text": "Isocyanate structural alert. SMARTS: N=C=O. Associated risk: Protein adduct formation. Highly electrophilic functional group."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 10,
+    "name": "Aldehyde",
+    "smarts": "[CX3H](=O)",
+    "risk": "Protein binding",
+    "description": "Forms Schiff bases with proteins.",
+    "text": "Aldehyde structural alert. SMARTS: [CX3H](=O). Associated risk: Protein binding. Forms Schiff bases with proteins."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 11,
+    "name": "Michael Acceptor",
+    "smarts": "C=CC=O",
+    "risk": "Covalent protein binding",
+    "description": "Alpha,beta-unsaturated carbonyl compound.",
+    "text": "Michael Acceptor structural alert. SMARTS: C=CC=O. Associated risk: Covalent protein binding. Alpha,beta-unsaturated carbonyl compound."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 12,
+    "name": "Quinone",
+    "smarts": "O=C1C=CC(=O)C=C1",
+    "risk": "Redox cycling",
+    "description": "Generates reactive oxygen species.",
+    "text": "Quinone structural alert. SMARTS: O=C1C=CC(=O)C=C1. Associated risk: Redox cycling. Generates reactive oxygen species."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 13,
+    "name": "Quinone Methide",
+    "smarts": "C=C1C=CC(=O)C=C1",
+    "risk": "Protein alkylation",
+    "description": "Highly reactive transient metabolite.",
+    "text": "Quinone Methide structural alert. SMARTS: C=C1C=CC(=O)C=C1. Associated risk: Protein alkylation. Highly reactive transient metabolite."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 14,
+    "name": "Peroxide",
+    "smarts": "OO",
+    "risk": "Oxidative stress",
+    "description": "May generate free radicals.",
+    "text": "Peroxide structural alert. SMARTS: OO. Associated risk: Oxidative stress. May generate free radicals."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 15,
+    "name": "Disulfide",
+    "smarts": "SS",
+    "risk": "Protein modification",
+    "description": "Can exchange with biological thiols.",
+    "text": "Disulfide structural alert. SMARTS: SS. Associated risk: Protein modification. Can exchange with biological thiols."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 16,
+    "name": "Thioester",
+    "smarts": "C(=O)S",
+    "risk": "Reactive acyl transfer",
+    "description": "Potentially reactive electrophile.",
+    "text": "Thioester structural alert. SMARTS: C(=O)S. Associated risk: Reactive acyl transfer. Potentially reactive electrophile."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 17,
+    "name": "Sulfonate Ester",
+    "smarts": "S(=O)(=O)O",
+    "risk": "DNA alkylation",
+    "description": "Excellent leaving group.",
+    "text": "Sulfonate Ester structural alert. SMARTS: S(=O)(=O)O. Associated risk: DNA alkylation. Excellent leaving group."
+  ,"source": "Manual Toxicophore Reference" },
+  {
+    "id": 18,
+    "name": "Alkyl Halide",
+    "smarts": "[CX4][Cl,Br,I]",
+    "risk": "Alkylation",
+    "description": "Can react with nucleophilic biomolecules.",
+    "text": "Alkyl Halide structural alert. SMARTS: [CX4][Cl,Br,I]. Associated risk: Alkylation. Can react with nucleophilic biomolecules."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 19,
+    "name": "Diazo",
+    "smarts": "N=[N+]",
+    "risk": "Genotoxicity",
+    "description": "Reactive nitrogen-containing functionality.",
+    "text": "Diazo structural alert. SMARTS: N=[N+]. Associated risk: Genotoxicity. Reactive nitrogen-containing functionality."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 20,
+    "name": "Thioamide",
+    "smarts": "C(=S)N",
+    "risk": "Hepatotoxicity",
+    "description": "Associated with bioactivation.",
+    "text": "Thioamide structural alert. SMARTS: C(=S)N. Associated risk: Hepatotoxicity. Associated with bioactivation."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 21,
+    "name": "Thiourea",
+    "smarts": "NC(=S)N",
+    "risk": "Thyroid toxicity",
+    "description": "Known structural alert in toxicology.",
+    "text": "Thiourea structural alert. SMARTS: NC(=S)N. Associated risk: Thyroid toxicity. Known structural alert in toxicology."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 22,
+    "name": "Terminal Alkyne",
+    "smarts": "[CX2]#C[H]",
+    "risk": "Reactive metabolites",
+    "description": "May undergo CYP-mediated activation.",
+    "text": "Terminal Alkyne structural alert. SMARTS: [CX2]#C[H]. Associated risk: Reactive metabolites. May undergo CYP-mediated activation."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 23,
+    "name": "Anhydride",
+    "smarts": "C(=O)OC(=O)",
+    "risk": "Protein acylation",
+    "description": "Highly reactive electrophile.",
+    "text": "Anhydride structural alert. SMARTS: C(=O)OC(=O). Associated risk: Protein acylation. Highly reactive electrophile."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 24,
+    "name": "Imine",
+    "smarts": "C=N",
+    "risk": "Reactive intermediate",
+    "description": "May participate in covalent reactions.",
+    "text": "Imine structural alert. SMARTS: C=N. Associated risk: Reactive intermediate. May participate in covalent reactions."
+  ,"source": "Manual Toxicophore Reference"},
+  {
+    "id": 25,
+    "name": "Alpha-Haloketone",
+    "smarts": "C(C(=O))[Cl,Br,I]",
+    "risk": "Alkylation",
+    "description": "Strong electrophilic structural alert.",
+    "text": "Alpha-Haloketone structural alert. SMARTS: C(C(=O))[Cl,Br,I]. Associated risk: Alkylation. Strong electrophilic structural alert."
+  ,"source": "Manual Toxicophore Reference"}
+]
